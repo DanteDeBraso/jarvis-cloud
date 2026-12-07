@@ -1,0 +1,52 @@
+services:
+  jarvis:
+    build:
+      context: .
+      target: jarvis
+    expose:
+      - "8080"
+    environment:
+      JARVIS_ADMIN_SETUP_CODE: ${JARVIS_ADMIN_SETUP_CODE:-}
+      JARVIS_T3_ORIGINS: ${JARVIS_T3_ORIGINS:-}
+      JARVIS_NETBIRD_SOCKET: /run/jarvis-netbird/bridge.sock
+      JARVIS_REGISTRATION: ${JARVIS_REGISTRATION:-invite}
+      JARVIS_INVITE_CODE: ${JARVIS_INVITE_CODE:-}
+      JARVIS_PUBLIC_ORIGIN: ${JARVIS_PUBLIC_ORIGIN:-}
+      JARVIS_CREDENTIAL_ORIGIN: ${JARVIS_CREDENTIAL_ORIGIN:-}
+      JARVIS_GOOGLE_CLIENT_ID: ${JARVIS_GOOGLE_CLIENT_ID:-}
+      JARVIS_WEB_ORIGINS: ${JARVIS_WEB_ORIGINS:-}
+    volumes:
+      - jarvis-data:/data
+      - netbird-ipc:/run/jarvis-netbird:ro
+    restart: unless-stopped
+
+  netbird:
+    build:
+      context: .
+      target: netbird
+    network_mode: service:jarvis
+    depends_on:
+      jarvis:
+        condition: service_started
+        restart: true
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      NB_MANAGEMENT_URL: ${NETBIRD_MANAGEMENT_URL:-https://api.netbird.io:443}
+      NB_WG_KERNEL_DISABLED: "true"
+      NB_DISABLE_DNS: "true"
+      # Keeps the tunnels to the machines up: reopening an idle one takes about five seconds.
+      NB_LAZY_CONN: "off"
+    volumes:
+      - netbird-state:/var/lib/netbird
+      - netbird-ipc:/run/jarvis-netbird
+    restart: unless-stopped
+
+volumes:
+  jarvis-data:
+  netbird-state:
+  netbird-ipc:

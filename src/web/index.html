@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101715">
+  <meta name="description" content="Підключи застосунок Jarvis для Android до Jarvis Cloud.">
+  <title>Підключення · Jarvis Cloud</title>
+  <link rel="stylesheet" href="/connect/style.css">
+  <script defer src="/connect/copy.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span>Jarvis Cloud</span>
+      <select id="language" aria-label="Мова інтерфейсу" hidden>
+        <option value="uk">Українська</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+
+    <section class="connection" aria-labelledby="title">
+      <div class="instructions">
+        <h1 id="title" data-text="heading">Підключи Jarvis</h1>
+        <p><span data-text="instructions">У застосунку відкрий</span>
+          <strong data-text="navigation">Налаштування → Jarvis Cloud → Сканувати QR-код</strong>.
+          <span data-text="signin">Відскануй код і підтвердь підключення. Потім відкрий розділ «Акаунт Jarvis», щоб увійти.</span>
+        </p>
+
+        <div class="server">
+          <label for="server" data-text="server">Адреса сервера</label>
+          <div class="address">
+            <input id="server" value="{{origin}}" readonly spellcheck="false">
+            <button id="copy" type="button" data-text="copy" hidden>Копіювати</button>
+          </div>
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </div>
+
+      <figure class="scanner">
+        <img id="qr" src="/connect/qr.png" width="272" height="272" alt="QR-код з адресою сервера Jarvis Cloud">
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
