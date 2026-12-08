@@ -1,4 +1,4 @@
-FROM rust:1.99-alpine3.23 AS build
+FROM rust:1.100-alpine3.23 AS build
 RUN apk add --no-cache build-base
 WORKDIR /build
 COPY Cargo.toml Cargo.lock ./
