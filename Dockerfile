@@ -5,7 +5,7 @@ COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 RUN cargo build --locked --release
 
-FROM netbirdio/netbird:0.83.2 AS netbird
+FROM netbirdio/netbird:0.84.1 AS netbird
 COPY --from=build /build/target/release/jarvis-cloud /usr/local/bin/jarvis-cloud
 ENTRYPOINT ["/usr/local/bin/jarvis-cloud", "--netbird-bridge"]
 
