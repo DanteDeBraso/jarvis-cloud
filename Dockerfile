@@ -9,7 +9,7 @@ FROM netbirdio/netbird:0.83.2 AS netbird
 COPY --from=build /build/target/release/jarvis-cloud /usr/local/bin/jarvis-cloud
 ENTRYPOINT ["/usr/local/bin/jarvis-cloud", "--netbird-bridge"]
 
-FROM alpine:3.23 AS jarvis
+FROM alpine:3.25 AS jarvis
 RUN addgroup -S -g 10001 jarvis && adduser -S -D -H -u 10001 -G jarvis jarvis \
     && mkdir -p /data && chown jarvis:jarvis /data
 COPY --from=build /build/target/release/jarvis-cloud /usr/local/bin/jarvis-cloud
